@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 — 2026-11-30
+
+- Mark the `fullenrich` MCP server `trust: untrusted` for Hermes (`extensions.com.nousresearch.hermes` in `plugin.json`), so Hermes asks the user before each tool call that is not annotated read-only
+- Document Hermes Agent installation in the README, including how to keep the approval prompts after the OAuth step
+
 ## 1.1.1 — 2026-11-25
 
 - Replace the instruction about other enrichment vendors in the shared reference with a plain scope line
