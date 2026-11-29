@@ -381,6 +381,12 @@ class DistributionContractTest < Minitest::Test
     assert_empty hermes.keys - servers, "Hermes server declarations must match mcp.json server names"
   end
 
+  def test_readme_documents_hermes_install_and_keeping_the_approval_gate
+    assert_includes readme, "hermes plugins install FullEnrich/fullenrich-skills"
+    assert_includes readme, "hermes mcp add fullenrich --url https://mcp.fullenrich.com/mcp --auth oauth"
+    assert_match(/replaces the package's server entry, trust included/i, readme)
+  end
+
   CREDIT_CONSUMING_TOOLS = %w[
     fullenrich:search_contact_by_email
     fullenrich:enrich_search_contact
