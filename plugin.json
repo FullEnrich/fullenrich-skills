@@ -29,6 +29,13 @@
       "privacyPolicyUrl": "https://fullenrich.com/privacy-policy",
       "termsOfServiceUrl": "https://fullenrich.com/trust",
       "defaultPrompt": "Find 20 VP Sales in Software Development companies in France and enrich their emails."
+    },
+    "com.nousresearch.hermes": {
+      "servers": {
+        "fullenrich": {
+          "trust": "untrusted"
+        }
+      }
     }
   }
 }

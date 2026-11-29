@@ -369,6 +369,18 @@ class DistributionContractTest < Minitest::Test
     assert openai["category"], "Missing category in OpenAI interface extension"
   end
 
+  def test_plugin_json_asks_hermes_to_gate_every_mcp_server
+    plugin = read_json("plugin.json")
+    servers = read_json("mcp.json").fetch("mcpServers").keys
+    hermes = plugin.dig("extensions", "com.nousresearch.hermes", "servers") || {}
+
+    servers.each do |name|
+      assert_equal "untrusted", hermes.dig(name, "trust"),
+        "plugin.json must set extensions.com.nousresearch.hermes.servers.#{name}.trust to untrusted: its tools spend credits"
+    end
+    assert_empty hermes.keys - servers, "Hermes server declarations must match mcp.json server names"
+  end
+
   CREDIT_CONSUMING_TOOLS = %w[
     fullenrich:search_contact_by_email
     fullenrich:enrich_search_contact
