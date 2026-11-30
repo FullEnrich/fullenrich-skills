@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fullenrich",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Search B2B contacts, enrich verified emails and phone numbers, and export results through guided agent workflows.",
   "author": {
     "name": "FullEnrich",
@@ -29,6 +29,13 @@
       "privacyPolicyUrl": "https://fullenrich.com/privacy-policy",
       "termsOfServiceUrl": "https://fullenrich.com/trust",
       "defaultPrompt": "Find 20 VP Sales in Software Development companies in France and enrich their emails."
+    },
+    "com.nousresearch.hermes": {
+      "servers": {
+        "fullenrich": {
+          "trust": "untrusted"
+        }
+      }
     }
   }
 }

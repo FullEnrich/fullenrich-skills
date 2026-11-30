@@ -45,7 +45,7 @@ class DistributionContractTest < Minitest::Test
     name
   ].freeze
   MCP_ENDPOINT = "https://mcp.fullenrich.com/mcp"
-  PACKAGE_VERSION = "1.1.1"
+  PACKAGE_VERSION = "1.1.2"
   AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
   AGENT_PLUGIN_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
   MCP_REGISTRY_SCHEMA = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
@@ -114,7 +114,7 @@ class DistributionContractTest < Minitest::Test
   end
 
   def test_changelog_documents_the_current_release
-    assert_includes changelog, "## #{PACKAGE_VERSION} — 2026-11-25"
+    assert_includes changelog, "## #{PACKAGE_VERSION} — 2026-11-30"
   end
 
   def test_plugin_uses_the_agent_plugins_schema_and_name
@@ -367,6 +367,24 @@ class DistributionContractTest < Minitest::Test
     assert openai, "plugin.json must have extensions.com.openai.interface"
     assert openai["displayName"], "Missing displayName in OpenAI interface extension"
     assert openai["category"], "Missing category in OpenAI interface extension"
+  end
+
+  def test_plugin_json_asks_hermes_to_gate_every_mcp_server
+    plugin = read_json("plugin.json")
+    servers = read_json("mcp.json").fetch("mcpServers").keys
+    hermes = plugin.dig("extensions", "com.nousresearch.hermes", "servers") || {}
+
+    servers.each do |name|
+      assert_equal "untrusted", hermes.dig(name, "trust"),
+        "plugin.json must set extensions.com.nousresearch.hermes.servers.#{name}.trust to untrusted: its tools spend credits"
+    end
+    assert_empty hermes.keys - servers, "Hermes server declarations must match mcp.json server names"
+  end
+
+  def test_readme_documents_hermes_install_and_keeping_the_approval_gate
+    assert_includes readme, "hermes plugins install FullEnrich/fullenrich-skills"
+    assert_includes readme, "hermes mcp add fullenrich --url https://mcp.fullenrich.com/mcp --auth oauth"
+    assert_match(/replaces the package's server entry, trust included/i, readme)
   end
 
   CREDIT_CONSUMING_TOOLS = %w[
