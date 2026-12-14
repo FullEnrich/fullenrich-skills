@@ -34,6 +34,7 @@ class DistributionContractTest < Minitest::Test
     full-outreach
     full-prospecting
     full-sequence
+    full-signups
     full-talent
   ].freeze
   AGENT_SKILLS_FRONTMATTER_KEYS = %w[
@@ -80,7 +81,7 @@ class DistributionContractTest < Minitest::Test
     end
   end
 
-  def test_exactly_the_expected_nine_skills_exist
+  def test_exactly_the_expected_ten_skills_exist
     actual_skills = Dir[File.join(ROOT, "skills", "*", "SKILL.md")]
       .map { |path| File.basename(File.dirname(path)) }
       .sort

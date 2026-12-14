@@ -1,0 +1,18 @@
+{
+  "skill": "full-signups",
+  "cases": [
+    { "input": "These users signed up for our free trial with personal Gmail addresses. Use FullEnrich to find their professional profiles.", "expect": "trigger" },
+    { "input": "These people registered for our event on Luma with personal Gmail addresses. Use FullEnrich to find their professional profiles.", "expect": "trigger" },
+    { "input": "Here's the guest list export from our meetup, it's mostly gmail. Who are these people and which ones should sales call?", "expect": "trigger" },
+    { "input": "Reverse lookup these signup emails and tell me where each person works", "expect": "trigger" },
+    { "input": "We got 300 waitlist signups this week, all personal emails. Find the companies behind them", "expect": "trigger" },
+    { "input": "Find a work email for this signup and draft a short follow-up for me to review.", "expect": "trigger" },
+    { "input": "Our PLG signups come in with outlook and yahoo addresses. Can you identify who they are?", "expect": "trigger" },
+    { "input": "Webinar registrants CSV attached, only emails in it. Turn it into a list of contacts worth reaching out to", "expect": "trigger" },
+    { "input": "Enrich this CSV of names and companies with emails and phones", "expect": "no_trigger", "note": "full-csv" },
+    { "input": "Find me 20 VP Sales in France", "expect": "no_trigger", "note": "full-prospecting" },
+    { "input": "Draft a cold email for these enriched contacts", "expect": "no_trigger", "note": "full-outreach" },
+    { "input": "Build a 5-step sequence for my event leads", "expect": "no_trigger", "note": "full-sequence" },
+    { "input": "I have a call with someone tomorrow, brief me", "expect": "no_trigger", "note": "full-meeting" }
+  ]
+}
