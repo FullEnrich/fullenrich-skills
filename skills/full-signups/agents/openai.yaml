@@ -1,0 +1,11 @@
+interface:
+  display_name: "FullEnrich Signup Lookup"
+  short_description: "Find the business profile behind personal-email signups"
+  default_prompt: "Use $full-signups to find the professional profiles behind these Gmail signups."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fullenrich"
+      description: "FullEnrich MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.fullenrich.com/mcp"
