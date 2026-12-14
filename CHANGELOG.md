@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `full-signups`: reverse email lookup for personal-email signups (event registrations, product signups), with work emails and a follow-up draft on request
+
 ## 1.1.2 — 2026-11-30
 
 - Mark the `fullenrich` MCP server `trust: untrusted` for Hermes (`extensions.com.nousresearch.hermes` in `plugin.json`), so Hermes asks the user before each tool call that is not annotated read-only

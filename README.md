@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/github/license/FullEnrich/fullenrich-skills)](./LICENSE)
 [![Version](https://img.shields.io/github/v/tag/FullEnrich/fullenrich-skills?label=version)](./CHANGELOG.md)
 
-[FullEnrich](https://fullenrich.com) finds verified B2B contact data (emails and mobile phone numbers) through waterfall enrichment across 25+ data providers. This repository is the official FullEnrich integration for AI agents: a remote MCP server and a Claude Code plugin with 9 guided skills for prospecting, enrichment, outreach, and recruiting.
+[FullEnrich](https://fullenrich.com) finds verified B2B contact data (emails and mobile phone numbers) through waterfall enrichment across 25+ data providers. This repository is the official FullEnrich integration for AI agents: a remote MCP server and a Claude Code plugin with 10 guided skills for prospecting, enrichment, outreach, and recruiting.
 
 ## Install
 
@@ -13,7 +13,7 @@ Open [FullEnrich in the Claude directory](https://claude.ai/directory/fullenrich
 
 ### Claude Code
 
-Install the plugin to connect the MCP server and add the 9 skills:
+Install the plugin to connect the MCP server and add the 10 skills:
 
 ```
 /plugin marketplace add FullEnrich/fullenrich-skills
@@ -31,7 +31,7 @@ git clone https://github.com/FullEnrich/fullenrich-skills ~/.cursor/plugins/loca
 
 Alternatively, copy the complete repository directly into `~/.cursor/plugins/local/fullenrich`.
 
-Restart Cursor or run `Developer: Reload Window`, then verify that the 9 skills and the `fullenrich` MCP server appear. The package is not yet listed in the Cursor Marketplace.
+Restart Cursor or run `Developer: Reload Window`, then verify that the 10 skills and the `fullenrich` MCP server appear. The package is not yet listed in the Cursor Marketplace.
 
 FullEnrich is published in the official MCP Registry under `io.github.FullEnrich/fullenrich`. The public distribution repository linked by the Registry is this repository; the hosted MCP implementation remains private.
 
@@ -43,7 +43,7 @@ After this package is released, install the extension from the public repository
 gemini extensions install https://github.com/FullEnrich/fullenrich-skills
 ```
 
-Gemini CLI loads the remote MCP server and the 9 skills. Authenticate with FullEnrich on the first MCP connection. The package is not yet listed in the Gemini CLI extension gallery; gallery discovery also requires the `gemini-cli-extension` GitHub topic.
+Gemini CLI loads the remote MCP server and the 10 skills. Authenticate with FullEnrich on the first MCP connection. The package is not yet listed in the Gemini CLI extension gallery; gallery discovery also requires the `gemini-cli-extension` GitHub topic.
 
 Antigravity CLI can convert the installed extension, including its skills and MCP configuration, into a native plugin:
 
@@ -110,6 +110,7 @@ FullEnrich returns business contact details for named people, so here is where t
 |---|---|
 | `full-prospecting` | Find and enrich B2B contacts matching an ICP (title, industry, location, company size) |
 | `full-csv` | Bulk-enrich a CSV of contacts with verified emails and phone numbers |
+| `full-signups` | Find the business profile behind personal-email signups (event registrations, product signups), then work emails and a follow-up draft on request |
 | `full-outreach` | Draft hyper-personalized cold emails, LinkedIn DMs, and call scripts from enriched data |
 | `full-sequence` | Design and deploy multi-touch outreach sequences |
 | `full-meeting` | Brief before a meeting: profile, company context, talking points |
@@ -124,6 +125,7 @@ Invoke them directly (e.g. `/full-prospecting`) or just describe what you want a
 
 - "Find me 20 VP Sales in Software Development companies in France, enrich their emails"
 - "Enrich this CSV with emails and phones"
+- "These people registered for our event with personal Gmail addresses. Find their professional profiles"
 - "I have a call with [name] at [company] tomorrow, brief me"
 - "Map the org chart of [company] and tell me who to talk to"
 
@@ -137,7 +139,7 @@ Invoke them directly (e.g. `/full-prospecting`) or just describe what you want a
 - `.claude-plugin/icon.png` — plugin icon
 - `.claude-plugin/marketplace.json` — self-hosted plugin marketplace
 - `.mcp.json` — connects the FullEnrich MCP server (`https://mcp.fullenrich.com/mcp`)
-- `skills/` — the 9 skills
+- `skills/` — the 10 skills
 - `fullenrich-mcp-documentation.md` — MCP server tool reference
 
 ## Links

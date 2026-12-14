@@ -9,7 +9,7 @@
     {
       "name": "fullenrich",
       "source": ".",
-      "description": "Search and enrich B2B contacts, export CSV/JSON results, and use 9 guided workflows. CRM actions require a separately connected CRM MCP.",
+      "description": "Search and enrich B2B contacts, export CSV/JSON results, and use 10 guided workflows. CRM actions require a separately connected CRM MCP.",
       "author": {
         "name": "FullEnrich"
       },
