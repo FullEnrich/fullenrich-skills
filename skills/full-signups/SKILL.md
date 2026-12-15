@@ -1,6 +1,6 @@
 ---
 name: full-signups
-description: "Finds the business profile (name, title, company) behind personal-email signups, such as Gmail addresses from event registrations or a product signup page, with FullEnrich reverse email lookup. Adds work emails and a follow-up draft on request. Not for lists that already have names (full-csv)."
+description: "Finds the business profile (name, title, company) behind personal-email signups, such as Gmail addresses from event registrations or product signups, via FullEnrich reverse email lookup. Work emails and a follow-up draft on request. Not for lists with names plus company or LinkedIn URLs (full-csv)."
 ---
 
 # Full Signups
